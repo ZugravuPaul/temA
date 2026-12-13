@@ -147,14 +147,3 @@ docs/DEMO.md    scenariul de demo (Burp Suite) + plan B
 slides/         prezentarea: .pptx, generatorul Python (pptx/) și sursa variantei web (project/)
 reports/        rezultate generate (results.md, fuzz-*, zap-*)
 ```
-
-## Împărțirea pe membri
-
-| Parte | Slide-uri | Conținut |
-|-------|-----------|----------|
-| Persoana 1 | 1–6   | Context, OWASP API Top 10, autentificare, BOLA/BFLA |
-| Persoana 2 | 7–10  | Injection, BOPLA, resurse + SSRF, configurare + inventar |
-| Persoana 3 | 11–15 | Metode și unelte (pe scurt), demo live, rezultate, concluzii |
-
-(Numerotarea e cea din varianta PowerPoint, cu 15 slide-uri, negru pe alb. Varianta web are încă
-structura veche, cu 21 de slide-uri.)
