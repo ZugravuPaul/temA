@@ -1,0 +1,25 @@
+<section id="demo-bola">
+<p class="eyebrow">Demo 1 · BOLA găsit cu Burp Suite</p>
+<h2>Din comenzile mele în comenzile lui Bob</h2>
+<div class="row grow">
+<div class="grow" style="display:flex;flex-direction:column;gap:28px">
+<div class="step"><p class="n">1</p><p>Postman trimite prin proxy-ul Burp (127.0.0.1:8080): login ca <b>alice</b>, salvăm token-ul.</p></div>
+<div class="step"><p class="n">2</p><p><span class="code">GET /api/v2/users/1/orders</span> apare în Proxy › HTTP history; îl trimitem în <b>Repeater</b>.</p></div>
+<div class="step"><p class="n">3</p><p>Schimbăm <b>1 → 2</b> și apăsăm Send: primim comanda și adresa lui Bob.</p></div>
+<div class="step"><p class="n">4</p><p>Intruder pe ID 1–50 ne arată câți utilizatori sunt expuși. Același request pe :8001 dă <b style="color:var(--blue)">403</b>.</p></div>
+</div>
+<div class="codebox" style="width:720px;flex:none"><p class="code"><span class="c">GET /api/v2/users/</span><span class="k">2</span><span class="c">/orders HTTP/1.1</span>
+<span class="c">Host: localhost:8000</span>
+<span class="c">Authorization: Bearer eyJ…(alice)</span>
+
+HTTP/1.1 <span class="k">200 OK</span>
+[{"id": 3, "user_id": 2,
+  "product": "Telefon",
+  "amount": 2999.0,
+  "shipping_address":
+    <span class="k">"Bd. Testării 2, Cluj"</span>,
+  "card_last4": "1881"}, …]</p></div>
+</div>
+<p class="foot"><span>Pași detaliați: docs/DEMO.md · Postman: postman/</span><span>17</span></p>
+<aside>Demo live, cam două minute. Pornim laboratorul cu docker compose up. În Postman setăm proxy-ul Burp. Ne logăm ca Alice, cerem propriile comenzi, găsim request-ul în istoricul Burp și îl trimitem în Repeater. Schimbăm ID-ul din 1 în 2: primim adresa și cardul lui Bob, deși suntem Alice. Apoi trimitem exact același request pe portul 8001, unde API-ul verifică proprietarul, și primim 403. Plan B dacă nu merge rețeaua: docker compose run attacker arată același rezultat la testul 01.</aside>
+</section>

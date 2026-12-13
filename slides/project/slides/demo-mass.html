@@ -1,0 +1,28 @@
+<section id="demo-mass">
+<p class="eyebrow">Demo 2 · Mass assignment interceptat în Burp</p>
+<h2>Un câmp în plus și devii admin</h2>
+<div class="cols2 grow">
+<div class="card vuln"><p class="tag vuln">:8000 · vulnerabil</p>
+<div class="codebox"><p class="code">POST /api/v2/auth/register
+{"username": "mallory",
+ "password": "Lab-Passw0rd-1",
+ <span class="k">"role": "admin"</span>}
+<span class="g">→ 201 Created</span>
+
+GET /api/v2/admin/users
+<span class="k">→ 200, lista tuturor conturilor</span></p></div>
+</div>
+<div class="card fix"><p class="tag fix">:8001 · securizat</p>
+<div class="codebox"><p class="code">POST /api/v2/auth/register
+{… <span class="k">"role": "admin"</span>}
+<span class="g">→ 422 Unprocessable Entity</span>
+{"type": "extra_forbidden",
+ "loc": ["body", "role"],
+ "msg": "Extra inputs are
+         not permitted"}</p></div>
+</div>
+</div>
+<p class="small">În Burp: Proxy › Intercept on, trimitem înregistrarea din Postman, adăugăm <span class="code">"role": "admin"</span> în body, Forward. Reparația e o linie: <span class="code" style="color:var(--blue)">model_config = ConfigDict(extra="forbid")</span>.</p>
+<p class="foot"><span>Securitatea testării API-urilor web · Demo</span><span>18</span></p>
+<aside>Al doilea demo: mass assignment. Interceptăm request-ul de înregistrare în Burp și adăugăm câmpul role cu valoarea admin. Pe API-ul vulnerabil contul se creează ca admin și putem lista toți utilizatorii. Pe cel securizat, modelul Pydantic interzice câmpurile necunoscute și primim 422. Reparația e literalmente o linie de cod.</aside>
+</section>

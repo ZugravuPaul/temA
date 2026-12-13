@@ -1,0 +1,11 @@
+<section id="results" class="dark">
+<p class="eyebrow">Rezultate · docker compose run attacker</p>
+<h2>Aceleași 22 de atacuri, două rezultate opuse</h2>
+<div class="cols2 grow" style="align-items:center">
+<div class="rise"><p class="big vuln">22 / 22</p><h3 style="margin-top:16px">reușite pe api-vuln</h3><p>Secret JWT spart, parola lui bob găsită, hash-uri extrase prin SQLi, comandă rulată pe server, secrete interne citite prin SSRF.</p></div>
+<div class="rise d1"><p class="big fix">22 / 22</p><h3 style="margin-top:16px">blocate pe api-secure</h3><p>Răspunsuri 401, 403, 409, 410, 422 sau 429, fără erori 500. Schemathesis: 0 eșecuri din 1.302 request-uri.</p></div>
+</div>
+<p class="small">Tabelul complet cu dovezi: reports/results.md (generat la fiecare rulare)</p>
+<p class="foot"><span>Securitatea testării API-urilor web · Rezultate</span><span>19</span></p>
+<aside>Asta e concluzia laboratorului în două numere. Același script de atac, rulat pe același cod: pe varianta vulnerabilă toate cele 22 de atacuri reușesc, pe cea reparată toate sunt blocate cu coduri de eroare corecte. Rezultatul e reproductibil: oricine clonează proiectul și rulează două comenzi Docker obține același tabel.</aside>
+</section>

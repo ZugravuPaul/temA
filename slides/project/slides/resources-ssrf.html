@@ -1,0 +1,12 @@
+<section id="resources-ssrf">
+<p class="eyebrow">Partea 2 · API4, API6 și API7</p>
+<h2>Consum nelimitat de resurse și SSRF</h2>
+<div class="cols3 grow">
+<div class="card vuln"><h3>Fără limite</h3><p class="small"><span class="code">?limit=1000000</span> întoarce 20.000 de produse (1,3 MB) într-un răspuns. Fără rate limiting, login-ul acceptă brute force, iar cuponul WELCOME10 merge de câte ori vrei (API6).</p></div>
+<div class="card vuln"><h3>GraphQL adânc</h3><p class="small"><span class="code">users{orders{owner{orders{…}}}}</span> pe 19 niveluri: răspunsul crește exponențial cu fiecare nivel, iar un singur request ține serverul ocupat.</p></div>
+<div class="card vuln"><h3>SSRF</h3><p class="small">„Previzualizare link”: serverul descarcă orice URL. Cerem <span class="code">http://127.0.0.1:8000/internal/…</span> și primim secretele interne, inaccesibile din exterior (403).</p></div>
+</div>
+<p class="small" style="color:var(--blue)"><b>Reparația:</b> limită maximă la paginare, rate limiting, limită de adâncime GraphQL, o singură folosire per cont; pentru SSRF: doar http(s) către IP-uri publice (după rezolvarea DNS), fără redirect-uri.</p>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 2</span><span>10</span></p>
+<aside>Consumul nelimitat de resurse: orice parametru care controlează cât lucrează serverul trebuie limitat, cum ar fi mărimea paginii, adâncimea query-urilor GraphQL sau numărul de request-uri pe minut. Altfel avem denial of service ieftin sau costuri mari în cloud. Legat de asta e API6: fluxuri de business, ca un cupon, care pot fi automatizate și abuzate. SSRF: serverul face request-uri în numele nostru, din interiorul rețelei, deci ajunge la servicii interne sau la metadatele cloud. În laborator, endpoint-ul intern refuză accesul direct, dar prin SSRF îl citim.</aside>
+</section>

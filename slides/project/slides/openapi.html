@@ -1,0 +1,27 @@
+<section id="openapi">
+<p class="eyebrow">Partea 3 · Testare pornind de la specificație</p>
+<h2>OpenAPI/Swagger: harta pentru teste automate</h2>
+<div class="row grow">
+<div class="grow" style="display:flex;flex-direction:column;gap:24px">
+<p>Specificația descrie fiecare endpoint, parametru, tip și răspuns. Din ea, Schemathesis generează automat input-uri valide și invalide (Hypothesis) și verifică:</p>
+<ul>
+<li class="small">fără erori 500 (<b>not_a_server_error</b>)</li>
+<li class="small">coduri de stare documentate</li>
+<li class="small">content-type corect</li>
+<li class="small">autentificare care nu e ignorată</li>
+</ul>
+<div class="codebox"><p class="code">st run http://api-vuln:8000/openapi.json \
+  --checks not_a_server_error,ignored_auth \
+  -H "Authorization: Bearer $TOKEN" \
+  --hypothesis-max-examples 100</p></div>
+</div>
+<div class="card" style="width:640px;flex:none">
+<h3>Rezultate în laborator</h3>
+<div class="row"><div class="grow"><p class="big" style="color:var(--orange)">4</p><p class="small">endpoint-uri cu erori 500 pe varianta vulnerabilă</p></div>
+<div class="grow"><p class="big" style="color:var(--blue)">0</p><p class="small">pe varianta securizată, din 1.302 request-uri</p></div></div>
+<p class="small">Găsite: <span class="code">q='</span> (SQL injection), ID-uri și <span class="code">limit</span> uriașe (overflow). Neobservate: BOLA, mass assignment, SSRF, care întorc 200.</p>
+</div>
+</div>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 3</span><span>14</span></p>
+<aside>Dacă avem specificația OpenAPI, avem lista completă de endpoint-uri și tipurile așteptate, deci putem genera teste automat. Schemathesis face exact asta. Pe API-ul vulnerabil a găsit patru endpoint-uri care crapă, inclusiv SQL injection-ul, doar trimițând un apostrof. Pe varianta reparată, zero erori din peste o mie trei sute de request-uri. Dar observați ce nu a găsit: BOLA și mass assignment întorc 200, deci pentru un fuzzer arată ca un succes. De aceea combinăm cu testare manuală. Un bonus: tot ce nu e în specificație, cum e /debug/env, nu va fi testat, deci inventarul contează.</aside>
+</section>

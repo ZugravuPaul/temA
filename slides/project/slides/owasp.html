@@ -1,0 +1,19 @@
+<section id="owasp" style="gap:28px">
+<p class="eyebrow">Partea 1 · Harta prezentării</p>
+<h2>OWASP API Security Top 10 (2023)</h2>
+<table>
+<tr><th>Cod</th><th>Categorie</th><th>În laboratorul nostru</th></tr>
+<tr><td class="id">API1</td><td>Broken Object Level Authorization (BOLA)</td><td class="lab">comenzile altui user</td></tr>
+<tr><td class="id">API2</td><td>Broken Authentication</td><td class="lab">JWT slab, alg none, brute force</td></tr>
+<tr><td class="id">API3</td><td>Broken Object Property Level Authorization</td><td class="lab">mass assignment, date în exces</td></tr>
+<tr><td class="id">API4</td><td>Unrestricted Resource Consumption</td><td class="lab">limit=1000000, GraphQL adânc</td></tr>
+<tr><td class="id">API5</td><td>Broken Function Level Authorization (BFLA)</td><td class="lab">export admin ca user</td></tr>
+<tr><td class="id">API6</td><td>Unrestricted Access to Sensitive Business Flows</td><td class="lab">cupon folosit la infinit</td></tr>
+<tr><td class="id">API7</td><td>Server Side Request Forgery (SSRF)</td><td class="lab">fetch-url către 127.0.0.1</td></tr>
+<tr><td class="id">API8</td><td>Security Misconfiguration</td><td class="lab">CORS, erori, header-e</td></tr>
+<tr><td class="id">API9</td><td>Improper Inventory Management</td><td class="lab">/api/v1 uitat, /debug</td></tr>
+<tr><td class="id">API10</td><td>Unsafe Consumption of APIs</td><td>doar teoretic</td></tr>
+</table>
+<p class="foot"><span>Sursa: OWASP API Security Project, ediția 2023</span><span>4</span></p>
+<aside>Aceasta e lista pe care ne ghidăm. Primele cinci sunt toate despre cine are voie să facă ce: autorizare și autentificare. Injection nu mai apare ca o categorie separată în ediția 2023 a listei pentru API-uri; e acoperit de OWASP Top 10 general (A03) și apare la API8 și API10. Coloana din dreapta arată ce am demonstrat concret: 9 din 10 categorii au un atac automat în laborator. API10, consumul nesigur al API-urilor terțe, îl discutăm doar teoretic.</aside>
+</section>

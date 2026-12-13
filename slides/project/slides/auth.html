@@ -1,0 +1,16 @@
+<section id="auth">
+<p class="eyebrow">Partea 1 · API2 Broken Authentication</p>
+<h2>Autentificare defectuoasă</h2>
+<div class="cols4">
+<div class="card vuln"><h3>JWT slab</h3><p>Secretul „secret123” e spart offline din 11 încercări; apoi semnăm un token de admin.</p></div>
+<div class="card vuln"><h3>alg: none</h3><p>Serverul acceptă un token nesemnat în care scriem singuri „role”: „admin”.</p></div>
+<div class="card vuln"><h3>Fără expirare</h3><p>Lipsește claim-ul exp: un token furat merge pentru totdeauna.</p></div>
+<div class="card vuln"><h3>Brute force și chei expuse</h3><p>Parola lui bob, găsită din 19 încercări fără blocaj; cheia de admin, în config.js.</p></div>
+</div>
+<div class="codebox"><p class="code"><span class="c"># vulnerabil</span>
+<span class="k">if</span> header[<span class="k">"alg"</span>] == <span class="k">"none"</span>: <span class="k">return</span> jwt.decode(token, options={<span class="k">"verify_signature"</span>: False})
+<span class="c"># reparat: algoritm fixat, exp + iss obligatorii, secret aleator din mediu, rate limit 5/min</span>
+<span class="g">jwt.decode(token, SECRET, algorithms=["HS256"], issuer="api-lab", options={"require": ["exp","sub","iss"]})</span></p></div>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 1</span><span>5</span></p>
+<aside>Autentificarea răspunde la întrebarea „cine ești”. Patru greșeli clasice, toate prezente în laborator. Unu: secret JWT slab; cu un dicționar mic îl spargem offline, fără să atingem serverul, și ne semnăm singuri un token de admin. Doi: algoritmul none, serverul crede orice token. Trei: fără expirare. Patru: login fără rate limiting și chei de API puse în codul frontend. Reparația: algoritm fixat explicit, claim-uri obligatorii, secret lung din variabile de mediu, rate limiting, iar rolul se citește din baza de date, nu din token.</aside>
+</section>

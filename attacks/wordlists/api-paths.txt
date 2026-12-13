@@ -1,0 +1,12 @@
+/.env
+/actuator/env
+/api/v2/admin/config
+/api/v2/config
+/api/v2/debug
+/api/v2/debug/env
+/api/v2/internal
+/api/v2/swagger.json
+/api/v3/users
+/graphiql
+/server-status
+/swagger.json

@@ -1,0 +1,89 @@
+:root {
+  --dark: #0F1B2D;
+  --dark-2: #182A44;
+  --light: #F6F4EE;
+  --card: #FFFDF8;
+  --ink: #14213D;
+  --muted: #4A5568;
+  --line: #DCD7CB;
+  --orange: #B4501A;
+  --blue: #1F5FA8;
+  --orange-l: #F5A25D;
+  --blue-l: #8DBBF0;
+  --on-dark: #C3CEDD;
+}
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--light);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: var(--dark); color: var(--light); }
+
+h1, h2, h3 { font-family: 'Rubik', Verdana, sans-serif; margin: 0; }
+h1 { font-size: 112px; font-weight: 700; line-height: 1.02; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; }
+h3 { font-size: 36px; font-weight: 600; line-height: 1.2; }
+p, li { font-size: 28px; line-height: 1.45; margin: 0; color: var(--muted); }
+section.dark p, section.dark li { color: var(--on-dark); }
+ul { margin: 0; padding-left: 36px; display: flex; flex-direction: column; gap: 12px; }
+
+.eyebrow { font-family: 'Rubik', Verdana, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); }
+section.dark .eyebrow { color: var(--orange-l); }
+.lead { font-size: 36px; line-height: 1.4; color: var(--muted); }
+section.dark .lead { color: var(--on-dark); }
+.small { font-size: 24px; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); display: flex; justify-content: space-between; }
+section.dark .foot { color: var(--on-dark); }
+
+.row { display: flex; gap: 32px; }
+.grow { flex: 1; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+.card h3 { color: var(--ink); }
+.card.vuln { border-top: 10px solid var(--orange); }
+.card.fix { border-top: 10px solid var(--blue); }
+section.dark .card { background: var(--dark-2); border-color: #2C4163; }
+section.dark .card h3 { color: var(--light); }
+
+.tag { font-family: 'Rubik', Verdana, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+.tag.vuln { color: var(--orange); }
+.tag.fix { color: var(--blue); }
+section.dark .tag.vuln { color: var(--orange-l); }
+section.dark .tag.fix { color: var(--blue-l); }
+
+.codebox { background: var(--dark); border-radius: 12px; padding: 28px 32px; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.5; color: #E6ECF5; white-space: pre-wrap; }
+section .codebox .code { color: #E6ECF5; }
+.code .k { color: var(--orange-l); }
+.code .g { color: var(--blue-l); }
+.code .c { color: #8A9AB3; }
+
+.big { font-family: 'Rubik', Verdana, sans-serif; font-size: 112px; font-weight: 700; line-height: 1; }
+.big.vuln { color: var(--orange-l); }
+.big.fix { color: var(--blue-l); }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { font-size: 24px; text-align: left; padding: 12px 18px; border-bottom: 2px solid var(--line); color: var(--ink); }
+th { font-family: 'Rubik', Verdana, sans-serif; font-weight: 600; color: var(--muted); }
+td.id { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 700; color: var(--orange); width: 90px; }
+td.lab { color: var(--blue); font-weight: 600; }
+
+.step { display: flex; gap: 28px; align-items: flex-start; }
+.step .n { font-family: 'Rubik', Verdana, sans-serif; font-size: 36px; font-weight: 700; color: var(--card); background: var(--orange); border-radius: 50%; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; flex: none; }
+
+.rise { animation: rise 0.5s ease-out both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.45s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.cover-band { position: absolute; left: 0; top: 0; width: 24px; height: 1080px; background: var(--orange-l); }

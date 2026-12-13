@@ -1,0 +1,38 @@
+<section id="lab">
+<p class="eyebrow">Partea 3 · Laboratorul nostru</p>
+<h2>Același cod, două moduri, totul în Docker</h2>
+<svg aria-label="Arhitectura laboratorului: containerele attacker, fuzzer și ZAP atacă două instanțe ale aceluiași API Python, una vulnerabilă pe portul 8000 și una securizată pe portul 8001" viewBox="0 0 1664 520" width="1664" height="520">
+<rect x="0" y="0" width="1664" height="520" rx="20" fill="#FFFDF8" stroke="#DCD7CB" stroke-width="2"/>
+<text x="32" y="48" font-family="Rubik, Verdana, sans-serif" font-size="24" font-weight="600" fill="#4A5568">docker compose · rețea internă</text>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="60" y="100" width="380" height="96" rx="14" fill="#0F1B2D"/>
+<text x="250" y="140" text-anchor="middle" font-size="28" font-weight="600" fill="#F6F4EE">attacker</text>
+<text x="250" y="176" text-anchor="middle" font-size="22" fill="#C3CEDD">22 PoC-uri Python</text>
+<rect x="60" y="222" width="380" height="96" rx="14" fill="#0F1B2D"/>
+<text x="250" y="262" text-anchor="middle" font-size="28" font-weight="600" fill="#F6F4EE">fuzzer</text>
+<text x="250" y="298" text-anchor="middle" font-size="22" fill="#C3CEDD">Schemathesis din OpenAPI</text>
+<rect x="60" y="344" width="380" height="96" rx="14" fill="#0F1B2D"/>
+<text x="250" y="384" text-anchor="middle" font-size="28" font-weight="600" fill="#F6F4EE">zap (opțional)</text>
+<text x="250" y="420" text-anchor="middle" font-size="22" fill="#C3CEDD">scan DAST</text>
+<rect x="960" y="100" width="640" height="150" rx="14" fill="#FFFDF8" stroke="#B4501A" stroke-width="4"/>
+<text x="990" y="148" font-size="30" font-weight="600" fill="#14213D">api-vuln · :8000</text>
+<text x="990" y="190" font-size="24" fill="#4A5568">FastAPI + SQLite + GraphQL</text>
+<text x="990" y="226" font-size="24" fill="#B4501A">SECURE_MODE=0 → vulnerabil</text>
+<rect x="960" y="290" width="640" height="150" rx="14" fill="#FFFDF8" stroke="#1F5FA8" stroke-width="4"/>
+<text x="990" y="338" font-size="30" font-weight="600" fill="#14213D">api-secure · :8001</text>
+<text x="990" y="380" font-size="24" fill="#4A5568">același cod</text>
+<text x="990" y="416" font-size="24" fill="#1F5FA8">SECURE_MODE=1 → reparat</text>
+</g>
+<g stroke="#4A5568" stroke-width="3" fill="none">
+<path d="M440 148 C 700 148, 700 175, 950 175"/>
+<path d="M440 270 C 700 270, 700 365, 950 365"/>
+<path d="M440 270 C 700 270, 700 175, 950 175"/>
+<path d="M440 148 C 700 148, 700 365, 950 365"/>
+<path d="M440 392 C 700 392, 700 200, 950 200"/>
+</g>
+<g fill="#4A5568"><path d="M950 167 L966 175 L950 183 Z"/><path d="M950 357 L966 365 L950 373 Z"/><path d="M950 192 L966 200 L950 208 Z"/></g>
+<text x="32" y="494" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">Același atac rulează pe ambele ținte: pe :8000 trebuie să reușească, pe :8001 trebuie să fie blocat.</text>
+</svg>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 3</span><span>16</span></p>
+<aside>În loc să folosim doar Juice Shop sau crAPI, am construit un laborator propriu în Python, ca să putem arăta fiecare vulnerabilitate în cod. Un singur API FastAPI cu SQLite și GraphQL rulează de două ori: o dată cu SECURE_MODE=0, vulnerabil, și o dată cu SECURE_MODE=1, unde fiecare problemă e reparată. Fiecare linie vulnerabilă e marcată în cod cu VULN și reparația cu FIX. Containerul attacker rulează aceleași 22 de atacuri pe ambele, iar fuzzer-ul și ZAP-ul fac testarea automată. Totul pornește cu docker compose up.</aside>
+</section>

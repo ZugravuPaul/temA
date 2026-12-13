@@ -1,0 +1,12 @@
+<section id="web-api">
+<p class="eyebrow">Partea 1 · Context</p>
+<h2>Ce este un Web API și de ce e o țintă</h2>
+<div class="cols3">
+<div class="card"><h3>REST</h3><p>Resurse prin URL și verbe HTTP, de obicei JSON.</p><p class="code" style="color:var(--blue)">GET /users/42/orders</p></div>
+<div class="card"><h3>GraphQL</h3><p>Un singur endpoint; clientul cere exact câmpurile dorite, inclusiv imbricate.</p><p class="code" style="color:var(--blue)">{ user(id:42) { orders } }</p></div>
+<div class="card"><h3>gRPC</h3><p>Apeluri de funcții binare (Protobuf peste HTTP/2), mai ales între microservicii.</p><p class="code" style="color:var(--blue)">OrderService.List()</p></div>
+</div>
+<div class="card vuln"><h3>De ce atacatorii preferă API-urile</h3><p>API-ul expune direct logica aplicației și datele, fără interfața care „ascunde” lucruri. Fiecare endpoint, parametru și câmp JSON e un punct de intrare, deci suprafața de atac e mare, iar ID-urile și structura sunt adesea previzibile.</p></div>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 1</span><span>3</span></p>
+<aside>Un Web API e interfața prin care programele vorbesc între ele: aplicația mobilă, frontend-ul SPA, partenerii. REST e cel mai răspândit; GraphQL dă clientului putere mare asupra interogării, ceea ce e și un risc; gRPC apare mai ales intern. Ideea cheie: interfața grafică nu e un control de securitate. Atacatorul vorbește direct cu API-ul, cu Postman sau Burp, și poate trimite orice.</aside>
+</section>

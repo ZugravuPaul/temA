@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+reports/*
+!reports/.gitkeep
+slides/render/
+.claude/settings.local.json

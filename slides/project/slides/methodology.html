@@ -1,0 +1,14 @@
+<section id="methodology">
+<p class="eyebrow">Partea 3 · Metodologie</p>
+<h2>Tipuri de testare: fiecare prinde altceva</h2>
+<table>
+<tr><th>Abordare</th><th>Cum funcționează</th><th>Bună la</th><th>Ratează</th></tr>
+<tr><td><b>Pentest manual</b></td><td>Un om explorează și gândește ca atacatorul</td><td>BOLA, BFLA, logică de business</td><td>Acoperire largă, repetabilitate</td></tr>
+<tr><td><b>SAST</b></td><td>Analizează codul sursă fără să îl ruleze</td><td>f-string în SQL, shell=True, secrete hardcodate</td><td>Configurare, probleme de runtime</td></tr>
+<tr><td><b>DAST</b></td><td>Atacă aplicația pornită, din exterior</td><td>Header-e, CORS, erori, injection</td><td>Autorizare între utilizatori</td></tr>
+<tr><td><b>Fuzzing</b></td><td>Trimite automat mii de input-uri neașteptate</td><td>Crash-uri (500), validare lipsă</td><td>Bug-uri care întorc 200</td></tr>
+</table>
+<p class="lead" style="font-size:28px">Pași: recunoaștere (documentație, trafic) → autentificare cu <b>două conturi</b> → test pe fiecare endpoint × categorie OWASP → raport cu dovezi și reparații.</p>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 3</span><span>13</span></p>
+<aside>Nicio metodă nu ajunge singură. Testarea automată e excelentă la acoperire și la regresii, dar BOLA arată ca un request perfect valid care întoarce 200, deci un scanner nu știe că datele nu sunt ale noastre. Pentru asta e nevoie de un om și de cel puțin două conturi de test. SAST se uită în cod, DAST la aplicația pornită, iar fuzzing-ul generează input-uri ciudate și urmărește crash-urile. În laborator le-am combinat: PoC-uri scrise manual, plus fuzzing automat.</aside>
+</section>

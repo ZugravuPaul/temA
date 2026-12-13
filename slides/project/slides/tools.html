@@ -1,0 +1,13 @@
+<section id="tools">
+<p class="eyebrow">Partea 3 · Unelte</p>
+<h2>Ce folosim și pentru ce</h2>
+<div class="cols4 grow">
+<div class="card"><p class="tag fix">Explorare</p><h3>Postman</h3><p class="small">Colecții de request-uri, variabile pentru token-uri, primul contact cu API-ul. Colecția noastră e în repo.</p></div>
+<div class="card"><p class="tag fix">Interceptare</p><h3>Burp Suite</h3><p class="small">Proxy între client și API: modifici request-ul în Repeater, enumerezi ID-uri cu Intruder.</p></div>
+<div class="card"><p class="tag fix">Scanare DAST</p><h3>OWASP ZAP</h3><p class="small">Scan automat din OpenAPI. La noi: SQLi și 4 probleme de header-e găsite, BOLA și SSRF ratate.</p></div>
+<div class="card"><p class="tag fix">Fuzzing din spec</p><h3>Schemathesis · RESTler</h3><p class="small">Generează mii de request-uri din OpenAPI. RESTler (Microsoft) învață și dependențele dintre request-uri.</p></div>
+</div>
+<p class="small">În laborator, ZAP și Schemathesis rulează fiecare cu o singură comandă Docker; Burp și Postman se conectează la <span class="code">localhost:8000</span>.</p>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 3</span><span>15</span></p>
+<aside>Postman e pentru explorare: înțelegem API-ul și salvăm request-uri. Burp Suite e unealta principală la pentest: stă între client și server ca proxy și ne lasă să modificăm orice request. ZAP e alternativa open-source, bună pentru scanări automate; am rulat-o pe laborator și a găsit SQL injection-ul și header-ele lipsă, dar nu și problemele de autorizare. Schemathesis și RESTler fac fuzzing pe baza specificației. RESTler, de la Microsoft, e stateful: află că un POST creează un ID pe care îl folosește apoi la GET.</aside>
+</section>

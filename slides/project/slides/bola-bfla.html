@@ -1,0 +1,17 @@
+<section id="bola-bfla">
+<p class="eyebrow">Partea 1 · API1 și API5 Autorizare</p>
+<h2>BOLA și BFLA, cele mai frecvente probleme</h2>
+<div class="cols2 grow">
+<div class="card vuln"><p class="tag vuln">BOLA · nivel de obiect</p><h3>Schimbi ID-ul, vezi datele altcuiva</h3>
+<div class="codebox"><p class="code">GET /api/v2/users/<span class="k">1</span>/orders  <span class="c">→ ale mele</span>
+GET /api/v2/users/<span class="k">2</span>/orders  <span class="c">→ ale lui Bob!</span></p></div>
+<p>Serverul verifică token-ul, dar nu și dacă obiectul cerut îi aparține utilizatorului.</p></div>
+<div class="card vuln"><p class="tag vuln">BFLA · nivel de funcție</p><h3>User obișnuit, endpoint de admin</h3>
+<div class="codebox"><p class="code">GET /admin/users         <span class="g">→ 403</span>
+GET /admin/users/export  <span class="k">→ 200, toate conturile</span></p></div>
+<p>Verificarea de rol e pusă pe un endpoint și uitată pe altul.</p></div>
+</div>
+<p class="small" style="color:var(--blue)"><b>Reparația:</b> verificare de proprietate (user.id == user_id) și de rol pe fiecare endpoint, de preferat centralizat, cu acces refuzat implicit.</p>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 1</span><span>6</span></p>
+<aside>Autorizarea răspunde la „ce ai voie să faci”. BOLA: sunt logată ca Alice, cer comenzile utilizatorului 2 și le primesc. Token-ul e valid, deci autentificarea e în regulă, doar că nimeni nu verifică dacă obiectul e al meu. BFLA e același lucru la nivel de funcție: dezvoltatorul a verificat rolul pe /admin/users, dar l-a uitat pe /admin/users/export. Le detectăm comparând răspunsurile pentru doi utilizatori diferiți și apelând endpoint-urile de admin cu un cont normal. Demo-ul de la final arată BOLA în Burp.</aside>
+</section>

@@ -1,0 +1,22 @@
+<section id="bopla">
+<p class="eyebrow">Partea 2 · API3 BOPLA</p>
+<h2>Mass assignment și expunerea excesivă de date</h2>
+<div class="cols2 grow">
+<div class="card vuln"><p class="tag vuln">Scriere: mass assignment</p>
+<div class="codebox"><p class="code">POST /api/v2/auth/register
+{ "username": "mallory",
+  "password": "...",
+  <span class="k">"role": "admin",</span>
+  <span class="k">"balance": 1000000</span> }</p></div>
+<p class="small">API-ul copiază orice câmp primit în baza de date: contul nou e admin.</p></div>
+<div class="card vuln"><p class="tag vuln">Citire: date în exces</p>
+<div class="codebox"><p class="code">GET /api/v2/users/2  <span class="c">(ca alice)</span>
+{ "username": "bob", "phone": "...",
+  <span class="k">"password_hash": "0571749e…",</span>
+  <span class="k">"api_key": "uk_…"</span> }</p></div>
+<p class="small">Frontend-ul afișează doar numele, dar API-ul trimite tot rândul.</p></div>
+</div>
+<p class="small" style="color:var(--blue)"><b>Reparația:</b> modele explicite de intrare (Pydantic extra="forbid" → 422) și de ieșire (doar câmpurile necesare, în funcție de cine întreabă).</p>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 2</span><span>9</span></p>
+<aside>BOPLA înseamnă autorizare la nivel de proprietate a obiectului. Două fețe. La scriere: mass assignment, trimit un câmp pe care nu ar trebui să-l pot seta, ca role sau isAdmin, iar serverul îl salvează. La citire: API-ul returnează mai multe câmpuri decât îi trebuie clientului și se bazează pe frontend să le ascundă. În Burp sau în DevTools le vedem pe toate. Reparația: liste albe de câmpuri, atât la intrare cât și la ieșire.</aside>
+</section>

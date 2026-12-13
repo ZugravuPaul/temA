@@ -1,0 +1,64 @@
+# API Security Lab
+#   docker compose up -d --build                      -> pornește cele două API-uri
+#   docker compose run --rm attacker                  -> rulează toate PoC-urile (vuln vs secure)
+#   docker compose run --rm fuzzer                    -> fuzzing Schemathesis pe baza OpenAPI
+#   docker compose --profile zap run --rm zap         -> (opțional) scan OWASP ZAP pe API-ul vulnerabil
+#   docker compose down                               -> oprește tot
+name: api-security-lab
+
+services:
+  api-vuln:
+    build: ./api
+    environment:
+      SECURE_MODE: "0"
+    ports:
+      - "127.0.0.1:8000:8000"   # doar pe localhost: serviciul este intenționat vulnerabil
+
+  api-secure:
+    build: ./api
+    environment:
+      SECURE_MODE: "1"
+      ALLOWED_ORIGIN: "http://localhost:3000"
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  attacker:
+    build: ./attacks
+    profiles: ["tools"]
+    environment:
+      TARGETS: "vulnerable=http://api-vuln:8000,secure=http://api-secure:8000"
+    volumes:
+      - ./reports:/reports
+    depends_on:
+      api-vuln: { condition: service_healthy }
+      api-secure: { condition: service_healthy }
+
+  fuzzer:
+    build: ./fuzz
+    profiles: ["tools"]
+    environment:
+      TARGETS: "vulnerable=http://api-vuln:8000,secure=http://api-secure:8000"
+      MAX_EXAMPLES: "100"
+    volumes:
+      - ./reports:/reports
+    depends_on:
+      api-vuln: { condition: service_healthy }
+      api-secure: { condition: service_healthy }
+
+  slides-pptx:
+    build: ./slides/pptx
+    profiles: ["tools"]
+    volumes:
+      - ./slides:/out
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: ["zap"]
+    user: root
+    command: >
+      zap-api-scan.py -t http://api-vuln:8000/openapi.json -f openapi
+      -r zap-report.html -J zap-report.json -I
+    volumes:
+      - ./reports:/zap/wrk
+    depends_on:
+      api-vuln: { condition: service_healthy }

@@ -1,0 +1,22 @@
+<section id="misconfig">
+<p class="eyebrow">Partea 2 · API8 și API9</p>
+<h2>Configurare greșită și inventar uitat</h2>
+<div class="cols2 grow">
+<div class="card vuln"><p class="tag vuln">API8 · Security Misconfiguration</p>
+<ul>
+<li class="small"><b>CORS permisiv:</b> orice Origin e reflectat, cu Allow-Credentials: true</li>
+<li class="small"><b>Erori detaliate:</b> stack trace, interogarea SQL și versiunea Python ajung la client</li>
+<li class="small"><b>Fingerprinting:</b> header-e server: uvicorn și X-Powered-By</li>
+<li class="small"><b>Lipsă HTTPS/HSTS</b>, introspecție GraphQL activă</li>
+</ul></div>
+<div class="card vuln"><p class="tag vuln">API9 · Improper Inventory Management</p>
+<ul>
+<li class="small"><b>/api/v1/users/2</b> e încă activ, fără autentificare, și întoarce tot profilul</li>
+<li class="small"><b>/api/v2/debug/env</b> nu apare în OpenAPI, dar îl găsim cu un wordlist și conține secretul JWT</li>
+<li class="small">Documentația nu reflectă ce rulează de fapt în producție</li>
+</ul></div>
+</div>
+<p class="small" style="color:var(--blue)"><b>Reparația:</b> allowlist CORS, mesaj generic + request_id (detaliile rămân în log), header-e de securitate, TLS, versiuni vechi retrase explicit (410 Gone), inventar al tuturor endpoint-urilor.</p>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 2</span><span>11</span></p>
+<aside>Configurarea greșită nu ține de cod, ci de setări: CORS deschis permite unui site rău intenționat să citească răspunsurile cu sesiunea victimei; erorile detaliate îi dau atacatorului harta internă a aplicației. La inventar, problema e ce am uitat: versiunea 1 a API-ului a rămas pornită, fără verificările noi, și un endpoint de debug nedocumentat expune chiar secretul JWT. Atacatorul nu se uită doar în documentație, ci încearcă și căi frecvente.</aside>
+</section>

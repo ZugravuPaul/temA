@@ -1,0 +1,19 @@
+<section id="injection">
+<p class="eyebrow">Partea 2 · Injection și validarea input-ului</p>
+<h2>Input-ul utilizatorului ajunge în SQL sau în shell</h2>
+<div class="cols2">
+<div class="card vuln"><p class="tag vuln">SQL injection · /products/search?q=</p>
+<div class="codebox"><p class="code">sql = f"... LIKE <span class="k">'%{q}%'</span>"
+q = <span class="k">zzz' UNION SELECT id, username,</span>
+<span class="k">    password_hash FROM users--</span></p></div>
+<p class="small">Rezultat: hash-urile MD5 ale tuturor utilizatorilor.</p></div>
+<div class="card vuln"><p class="tag vuln">Command injection · /tools/ping</p>
+<div class="codebox"><p class="code">subprocess.run(f"ping -c 1 {host}",
+               <span class="k">shell=True</span>)
+host = <span class="k">"127.0.0.1; id"</span></p></div>
+<p class="small">Rezultat: uid=10001(labuser), cod rulat pe server.</p></div>
+</div>
+<div class="card fix"><p><b style="color:var(--blue)">Reparația:</b> interogări parametrizate (<span class="code" style="color:var(--blue)">WHERE name LIKE ?</span>), fără shell=True și argumente ca listă, validare cu allowlist (IP sau hostname valid), limite de lungime. NoSQL injection e aceeași idee: obiecte ca {"$ne": ""} trimise în body-ul JSON, oprite prin validarea tipurilor.</p></div>
+<p class="foot"><span>Securitatea testării API-urilor web · Partea 2</span><span>8</span></p>
+<aside>Injection apare când datele de la client sunt lipite direct într-o comandă interpretată. În laborator, căutarea de produse construiește SQL-ul cu f-string; cu UNION SELECT extragem utilizatorii și hash-urile parolelor. Endpoint-ul de ping rulează comanda prin shell, deci punct și virgulă ne lasă să rulăm orice comandă. La NoSQL, cum e MongoDB, atacul tipic e trimiterea unui operator în locul unei valori, de exemplu parola ca obiect $ne. Reparația e mereu aceeași: separăm codul de date și validăm strict tipul și forma input-ului.</aside>
+</section>
